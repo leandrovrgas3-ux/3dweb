@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Curso Cyberpunk Pro</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00ffcc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #0a0a0a, #000);
+  color: #00ffcc;
+  overflow-x: hidden;
+}
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(90deg, #000, #0f0f0f);
+  border-bottom: 2px solid #00ffcc;
+}
+header h1 {
+  font-size: 2.5em;
+  text-shadow: 0 0 10px #00ffcc;
+}
+header p {
+  color: #aaa;
+}
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 25px;
+  background: #00ffcc;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00ffcc;
+}
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+.card {
+  background: rgba(0,255,204,0.05);
+  border: 1px solid #00ffcc;
+  margin: 20px auto;
+  max-width: 600px;
+  padding: 20px;
+  border-radius: 15px;
+}
+.price {
+  font-size: 2em;
+  color: #00ffcc;
+  margin: 20px 0;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+  font-size: 0.9em;
+}
+.glow {
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 5px #00ffcc; }
+  to { text-shadow: 0 0 20px #00ffcc; }
+}
+</style>
+</head>
+<body><header>
+  <h1 class="glow">Curso Cyberpunk Pro</h1>
+  <p>Aprende a crear apps, juegos y sistemas estilo hacker desde tu celular</p>
+  <a class="btn" href="#comprar">QUIERO ACCEDER</a>
+</header><section>
+  <div class="card">
+    <h2>🔥 Qué aprenderás</h2>
+    <p>- Apps 3D estilo cyberpunk</p>
+    <p>- Sistemas tipo hacker en Termux</p>
+    <p>- Bots de automatización</p>
+    <p>- Landing pages virales para TikTok</p>
+  </div>  <div class="card">
+    <h2>⚡ Acceso inmediato</h2>
+    <p>Todo desde tu celular sin computadora</p>
+    <p>Incluye código listo para usar</p>
+  </div>  <div class="card" id="comprar">
+    <h2>💰 Precio de lanzamiento</h2>
+    <div class="price">S/29</div>
+    <p>Pago por Yape / transferencia</p>
+    <a class="btn" href="https://wa.me/000000000">COMPRAR AHORA</a>
+  </div>
+</section><section>
+  <div class="card">
+    <h2>📲 Instalar App</h2>
+    <p>Instala el sistema cyberpunk en tu celular</p>
+    <button class="btn" id="installBtn">INSTALAR SISTEMA</button>
+  </div>
+</section><footer>
+  © 2026 Curso Cyberpunk Pro - Hecho para creadores digitales
+</footer><script>
+// MATRIX RAIN EFFECT
+const canvas = document.createElement('canvas');
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+canvas.style.position = 'fixed';
+canvas.style.top = '0';
+canvas.style.left = '0';
+canvas.style.zIndex = '0';
+canvas.style.opacity = '0.15';
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*';
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for (let i = 0; i < columns; i++) {
+  drops[i] = 1;
+}
+
+function draw() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = '#00ffcc';
+  ctx.font = fontSize + 'px monospace';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33);
+</script><script>
+// HACKER SOUND EFFECT (WebAudio)
+function playHackSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(300, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.5);
+
+    g.gain.setValueAtTime(0.2, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+
+    o.connect(g);
+    g.connect(ctx.destination);
+
+    o.start();
+    o.stop(ctx.currentTime + 0.6);
+  } catch (e) {
+    console.log('Audio not supported');
+  }
+}
+
+// Intento de reproducción al abrir
+window.addEventListener('load', playHackSound);
+
+// Fallback por bloqueo de autoplay
+document.addEventListener('click', playHackSound, { once: true });
+</script><script>
+// ===== VIRAL TIKTOK + APP HACKER MODE =====
+
+// Create terminal console overlay
+const consoleDiv = document.createElement('div');
+consoleDiv.style.position = 'fixed';
+consoleDiv.style.bottom = '20px';
+consoleDiv.style.left = '20px';
+consoleDiv.style.width = 'calc(100% - 40px)';
+consoleDiv.style.maxWidth = '500px';
+consoleDiv.style.height = '180px';
+consoleDiv.style.overflow = 'hidden';
+consoleDiv.style.background = 'rgba(0,0,0,0.7)';
+consoleDiv.style.border = '1px solid #00ffcc';
+consoleDiv.style.color = '#00ffcc';
+consoleDiv.style.fontFamily = 'monospace';
+consoleDiv.style.fontSize = '12px';
+consoleDiv.style.padding = '10px';
+consoleDiv.style.zIndex = '9999';
+document.body.appendChild(consoleDiv);
+
+const lines = [
+  '>> iniciando sistema...',
+  '>> cargando módulos cyberpunk...',
+  '>> conectando servidor oculto...',
+  '>> acceso permitido ✔',
+  '>> sistema listo para venta...'
+];
+
+let i = 0;
+function typeLine() {
+  if (i < lines.length) {
+    const p = document.createElement('div');
+    p.textContent = lines[i];
+    consoleDiv.appendChild(p);
+    i++;
+    setTimeout(typeLine, 700);
+  }
+}
+typeLine();
+
+// Glitch button effect
+const style = document.createElement('style');
+style.innerHTML = `
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn:before, .btn:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00ffcc;
+  animation: glitch 1s infinite;
+}
+@keyframes glitch {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+`;
+document.head.appendChild(style);
+
+// Fake app mode banner
+const banner = document.createElement('div');
+banner.innerText = '⚡ MODO APP HACKER ACTIVADO ⚡';
+banner.style.position = 'fixed';
+banner.style.top = '10px';
+banner.style.right = '10px';
+banner.style.padding = '10px';
+banner.style.background = '#00ffcc';
+banner.style.color = '#000';
+banner.style.fontWeight = 'bold';
+banner.style.zIndex = '9999';
+document.body.appendChild(banner);
+</script><script>
+// ===== FINAL BOSS MODE =====
+
+// Fullscreen intro overlay
+const overlay = document.createElement('div');
+overlay.style.position = 'fixed';
+overlay.style.top = '0';
+overlay.style.left = '0';
+overlay.style.width = '100%';
+overlay.style.height = '100%';
+overlay.style.background = 'black';
+overlay.style.zIndex = '99999';
+overlay.style.display = 'flex';
+overlay.style.flexDirection = 'column';
+overlay.style.justifyContent = 'center';
+overlay.style.alignItems = 'center';
+overlay.style.color = '#00ffcc';
+overlay.style.fontFamily = 'monospace';
+overlay.innerHTML = `<h1>FINAL BOSS MODE</h1><p>Accediendo sistema...</p>`;
+document.body.appendChild(overlay);
+
+// Progress bar
+const bar = document.createElement('div');
+bar.style.width = '80%';
+bar.style.maxWidth = '400px';
+bar.style.height = '10px';
+bar.style.border = '1px solid #00ffcc';
+bar.style.marginTop = '20px';
+
+const fill = document.createElement('div');
+fill.style.height = '100%';
+fill.style.width = '0%';
+fill.style.background = '#00ffcc';
+bar.appendChild(fill);
+overlay.appendChild(bar);
+
+let progress = 0;
+const load = setInterval(() => {
+  progress += 2;
+  fill.style.width = progress + '%';
+
+  if (navigator.vibrate) {
+    navigator.vibrate(10);
+  }
+
+  if (progress >= 100) {
+    clearInterval(load);
+    setTimeout(() => {
+      overlay.style.opacity = '0';
+      overlay.style.transition = '1s';
+      setTimeout(() => overlay.remove(), 1000);
+    }, 500);
+  }
+}, 50);
+
+// Intense hack sound on final boss load
+function finalSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+
+    o.type = 'square';
+    o.frequency.setValueAtTime(120, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.3);
+
+    g.gain.setValueAtTime(0.3, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+
+    o.connect(g);
+    g.connect(ctx.destination);
+
+    o.start();
+    o.stop(ctx.currentTime + 0.4);
+  } catch (e) {}
+}
+
+window.addEventListener('load', finalSound);
+
+// Fake app full screen mode hint
+console.log('FINAL BOSS MODE ACTIVATED');
+</script><script>
+// ===== PWA INSTALL MODE =====
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'inline-block';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) {
+    alert('Abre esta página en Chrome para instalar la app');
+    return;
+  }
+
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+
+  if (outcome === 'accepted') {
+    console.log('APP INSTALADA');
+  }
+
+  deferredPrompt = null;
+});
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log('SW registrado'));
+}
+</script></body>
+</html>
